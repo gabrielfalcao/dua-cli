@@ -112,7 +112,7 @@ fn main() -> Result<()> {
             let cross_filesystems = walk_options.cross_filesystems;
 
             let no_tty_msg = "Interactive mode requires a connected terminal";
-            if !io::stderr().is_terminal() {
+            if !io::stdin().is_terminal() {
                 return Err(anyhow!(no_tty_msg));
             }
 
